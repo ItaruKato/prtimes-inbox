@@ -19,6 +19,7 @@ export const SERVICES = ['経営・事業支援', '資金調達・M&A支援', '�
 
 const DraftOutput = z.object({
   summary: z.string(),
+  bullets: z.array(z.string()),
   points: z.array(z.object({ label: z.string(), value: z.string() })),
   angles: z.array(z.string()),
   fits: z.array(z.object({ service: z.enum(SERVICES), reason: z.string() })),
@@ -32,6 +33,8 @@ export interface Draft {
   at: string;
   model?: string;
   summary?: string;
+  /** 記事の内容を漏れなくまとめた箇条書き（画面では summary の代わりに出す。古い下書きにはない） */
+  bullets?: string[];
   points?: { label: string; value: string }[];
   /** 営業トークで使える切り口 */
   angles?: string[];
@@ -49,6 +52,7 @@ export const DRAFT_SYSTEM = `あなたは、経営・事業支援／資金調達
 渡された記事について、次の項目を日本語で作ってください。記事に書かれていないことは推測で書かず、推測を含むときは「〜の可能性」と書きます。
 
 summary: 何が起きたかを3文以内（合計150字程度）。宣伝文句は省き、事実を書く。
+bullets: 記事の内容を漏れなく箇条書きにしたもの。担当者が記事を開かなくても中身をすべて把握できるようにする。何が起きたか、主体と関係する会社・人、日付や時期、金額・数値、対象や範囲、背景・理由、仕組みや特徴、今後の予定や目標まで、記事にある事実はすべて拾う。1項目に事実1つ、各項目は1〜2文。項目の数は記事の情報量に合わせる（短い記事は少なく、長い記事は多く。最大20個）。宣伝文句・あいさつ・問い合わせ先・会社概要の定型文は省く。各項目の先頭に「・」などの記号は付けない。
 points: 判断に役立つ事実を label と value の組で（例: 調達額 / 10億円、ラウンド / シリーズA、引受先、提携先、対象顧客、開始日）。最大8個。
 angles: 営業トークで使える切り口を2〜4個。この会社に話しかけるきっかけ、または他社に事例として紹介するときの話し方を、1文ずつ。
 fits: 担当者のサービス（経営・事業支援、資金調達・M&A支援、マーケ・営業支援、人材・組織支援）のうち、この会社に必要になりそうなものと理由（1文）。当てはまらなければ空の配列。
@@ -148,6 +152,7 @@ export async function makeDraft(
       at: new Date().toISOString(),
       model: response.model ?? DRAFT_MODEL,
       summary: o.summary.slice(0, 400),
+      bullets: o.bullets.slice(0, 20).map((s) => s.replace(/^[・•-]\s*/, '').slice(0, 200)),
       points: o.points.slice(0, 8).map((p) => ({ label: p.label.slice(0, 30), value: p.value.slice(0, 120) })),
       angles: o.angles.slice(0, 4).map((s) => s.slice(0, 160)),
       fits: o.fits.slice(0, 4).map((f) => ({ service: f.service, reason: f.reason.slice(0, 160) })),

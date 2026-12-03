@@ -210,7 +210,15 @@ export function NotePanel({ it, status }: { it: Item; status: Status }) {
       ) : (
         <div className="summary ai">
           <b>AIの要点{d.industry ? `（${d.industry}）` : ''}</b>
-          {d.summary && <p className="sumtext">{d.summary}</p>}
+          {d.bullets && d.bullets.length > 0 ? (
+            <ul className="bullets">
+              {d.bullets.map((b, i) => (
+                <li key={i}>{b}</li>
+              ))}
+            </ul>
+          ) : (
+            d.summary && <p className="sumtext">{d.summary}</p>
+          )}
           {d.points && d.points.length > 0 && (
             <dl className="points">
               {d.points.map((p, i) => (

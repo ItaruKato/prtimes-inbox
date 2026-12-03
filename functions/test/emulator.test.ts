@@ -452,7 +452,7 @@ describe.skipIf(!HOST)('Firestore エミュレーター', () => {
             model: 'claude-opus-5-5',
             stop_reason: 'end_turn',
             usage,
-            parsed_output: { summary: '要約', points: [{ label: '調達額', value: '1億円' }], angles: ['切り口'], fits: [], memo: '・下書き', industry: 'SaaS' },
+            parsed_output: { summary: '要約', bullets: ['・事実1', '事実2'], points: [{ label: '調達額', value: '1億円' }], angles: ['切り口'], fits: [], memo: '・下書き', industry: 'SaaS' },
           }),
           create: async () => ({ model: 'claude-opus-5-5', stop_reason: 'end_turn', usage, content: [{ type: 'text', text: '・整えたメモ' }] }),
         },
@@ -473,7 +473,7 @@ describe.skipIf(!HOST)('Firestore エミュレーター', () => {
     expect((await db.collection('jobs/j2/parts').get()).size).toBe(0);
     expect((await db.doc('jobs/j3').get()).data()).toMatchObject({ state: 'failed' });
     expect((await db.doc('jobs/old').get()).exists).toBe(false);
-    expect((await db.doc(`drafts/${id}`).get()).data()).toMatchObject({ state: 'done', summary: '要約', industry: 'SaaS' });
+    expect((await db.doc(`drafts/${id}`).get()).data()).toMatchObject({ state: 'done', summary: '要約', bullets: ['事実1', '事実2'], industry: 'SaaS' });
     // 読了の記事は、下書きができた時点で受け渡しに入る
     expect((await db.doc(`handoff/${id}`).get()).data()).toMatchObject({
       v: 1,

@@ -6,6 +6,8 @@ export interface Draft {
   state: 'working' | 'done' | 'failed';
   at: string;
   summary?: string;
+  /** 記事の内容を漏れなくまとめた箇条書き（古い下書きにはなく、そのときは summary を出す） */
+  bullets?: string[];
   points?: { label: string; value: string }[];
   angles?: string[];
   fits?: { service: string; reason: string }[];

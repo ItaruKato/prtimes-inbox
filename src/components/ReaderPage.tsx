@@ -112,7 +112,15 @@ export function ReaderPage({ t }: { t: Triage }) {
       <div className="readai muted small">AIの要点を読み込み中…</div>
     ) : d?.state === 'done' ? (
       <div className="readai">
-        {d.summary && <p className="readsum">{d.summary}</p>}
+        {d.bullets && d.bullets.length > 0 ? (
+          <ul className="readsum bullets">
+            {d.bullets.map((b, i) => (
+              <li key={i}>{b}</li>
+            ))}
+          </ul>
+        ) : (
+          d.summary && <p className="readsum">{d.summary}</p>
+        )}
         {d.angles && d.angles.length > 0 && (
           <div className="readblock">
             <b>営業トークの切り口</b>
