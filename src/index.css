@@ -3,8 +3,8 @@
   --paper:#f5f6f8; --surface:#ffffff; --ink:#161a24; --ink-2:#4a5263; --ink-3:#7c8496;
   --line:#e2e5eb; --accent:#2a3d8f; --accent-soft:#e6e9f6;
   --keep:#1d7a52; --keep-soft:#e2f2ea; --drop:#a33a2c; --drop-soft:#f7e6e2;
-  --t-fund:#1d7a52; --t-ipo:#9a6a00; --t-ma:#6b3fa0; --t-new:#1f62b5; --t-mkt:#b03a72; --t-game:#7c8496;
-  --t-fund-bg:#e2f2ea; --t-ipo-bg:#f8efd9; --t-ma-bg:#efe7f8; --t-new-bg:#e3edf9; --t-mkt-bg:#f8e5ef; --t-game-bg:#eceef2;
+  --t-fund:#1d7a52; --t-ipo:#9a6a00; --t-ma:#6b3fa0; --t-new:#1f62b5; --t-mkt:#b03a72; --t-gtn:#0f7480; --t-game:#7c8496;
+  --t-fund-bg:#e2f2ea; --t-ipo-bg:#f8efd9; --t-ma-bg:#efe7f8; --t-new-bg:#e3edf9; --t-mkt-bg:#f8e5ef; --t-gtn-bg:#dcf0f2; --t-game-bg:#eceef2;
   --f-ui:"IBM Plex Sans JP","Hiragino Sans","Yu Gothic UI","Meiryo",system-ui,sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
   --r:8px;
@@ -13,15 +13,15 @@
   --paper:#0f1218; --surface:#171b23; --ink:#e7e9ef; --ink-2:#aeb4c2; --ink-3:#7c8496;
   --line:#272c37; --accent:#8fa2ff; --accent-soft:#222a4a;
   --keep:#5cc794; --keep-soft:#173327; --drop:#f08a7a; --drop-soft:#3a1f1b;
-  --t-fund:#5cc794; --t-ipo:#e3b54f; --t-ma:#bb95ec; --t-new:#7fb0f0; --t-mkt:#ee8dbb; --t-game:#9aa1b1;
-  --t-fund-bg:#173327; --t-ipo-bg:#33290f; --t-ma-bg:#2b2140; --t-new-bg:#18293f; --t-mkt-bg:#3a1c2b; --t-game-bg:#242833;
+  --t-fund:#5cc794; --t-ipo:#e3b54f; --t-ma:#bb95ec; --t-new:#7fb0f0; --t-mkt:#ee8dbb; --t-gtn:#5cc9d4; --t-game:#9aa1b1;
+  --t-fund-bg:#173327; --t-ipo-bg:#33290f; --t-ma-bg:#2b2140; --t-new-bg:#18293f; --t-mkt-bg:#3a1c2b; --t-gtn-bg:#12323a; --t-game-bg:#242833;
   color-scheme:dark}}
 :root[data-theme="dark"]{
   --paper:#0f1218; --surface:#171b23; --ink:#e7e9ef; --ink-2:#aeb4c2; --ink-3:#7c8496;
   --line:#272c37; --accent:#8fa2ff; --accent-soft:#222a4a;
   --keep:#5cc794; --keep-soft:#173327; --drop:#f08a7a; --drop-soft:#3a1f1b;
-  --t-fund:#5cc794; --t-ipo:#e3b54f; --t-ma:#bb95ec; --t-new:#7fb0f0; --t-mkt:#ee8dbb; --t-game:#9aa1b1;
-  --t-fund-bg:#173327; --t-ipo-bg:#33290f; --t-ma-bg:#2b2140; --t-new-bg:#18293f; --t-mkt-bg:#3a1c2b; --t-game-bg:#242833;
+  --t-fund:#5cc794; --t-ipo:#e3b54f; --t-ma:#bb95ec; --t-new:#7fb0f0; --t-mkt:#ee8dbb; --t-gtn:#5cc9d4; --t-game:#9aa1b1;
+  --t-fund-bg:#173327; --t-ipo-bg:#33290f; --t-ma-bg:#2b2140; --t-new-bg:#18293f; --t-mkt-bg:#3a1c2b; --t-gtn-bg:#12323a; --t-game-bg:#242833;
   color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -86,7 +86,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tag{font-size:11px;font-weight:600;border-radius:4px;padding:1px 6px}
 .tag.fund{color:var(--t-fund);background:var(--t-fund-bg)} .tag.ipo{color:var(--t-ipo);background:var(--t-ipo-bg)}
 .tag.ma{color:var(--t-ma);background:var(--t-ma-bg)} .tag.new{color:var(--t-new);background:var(--t-new-bg)}
-.tag.mkt{color:var(--t-mkt);background:var(--t-mkt-bg)} .tag.game{color:var(--t-game);background:var(--t-game-bg)}
+.tag.mkt{color:var(--t-mkt);background:var(--t-mkt-bg)} .tag.gtn{color:var(--t-gtn);background:var(--t-gtn-bg)} .tag.game{color:var(--t-game);background:var(--t-game-bg)}
 .auto{font-size:11px;color:var(--drop);border:1px solid currentColor;border-radius:4px;padding:0 5px}
 .acts{display:flex;gap:6px}
 .act{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:5px 9px;font-size:12px;display:flex;gap:4px;align-items:center;white-space:nowrap;color:var(--ink-2)}

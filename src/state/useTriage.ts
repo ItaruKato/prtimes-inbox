@@ -120,7 +120,7 @@ export function useTriage(repo: Repo) {
   // 件数集計と表示対象を1回の走査で作る（3,000件/日×数日でも軽く）
   const derived = useMemo(() => {
     const counts: Record<Status, number> = { inbox: 0, cand: 0, keep: 0, done: 0, drop: 0 };
-    const tagCounts: Record<string, number> = { all: 0, other: 0, fund: 0, ipo: 0, ma: 0, new: 0, mkt: 0 };
+    const tagCounts: Record<string, number> = { all: 0, other: 0, fund: 0, ipo: 0, ma: 0, new: 0, mkt: 0, gtn: 0 };
     const visible: Item[] = [];
     const needle = q.trim().toLowerCase();
     for (const it of items) {

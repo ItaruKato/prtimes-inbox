@@ -7,6 +7,7 @@ export const TAGS: { k: TagKey; label: string }[] = [
   { k: 'ma', label: 'M&A' },
   { k: 'new', label: '新規事業' },
   { k: 'mkt', label: 'マーケ' },
+  { k: 'gtn', label: 'GTN関連' },
 ];
 export const tagLabel = (k: TagKey) => TAGS.find((t) => t.k === k)!.label;
 

@@ -12,7 +12,7 @@ export interface Article {
   ai?: AiJudgement; // 本番では取得時にClaudeが付与
 }
 
-export type TagKey = 'fund' | 'ipo' | 'ma' | 'new' | 'mkt';
+export type TagKey = 'fund' | 'ipo' | 'ma' | 'new' | 'mkt' | 'gtn';
 export type Score = 'high' | 'mid' | 'low';
 
 /** AIの判定結果 */
