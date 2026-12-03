@@ -163,6 +163,28 @@ describe.skipIf(!HOST)('Firestore エミュレーター', () => {
     expect(after.ai?.by).toBe('claude-haiku-5-5');
   }, 120_000);
 
+  it('配信時刻が後から変わった記事は、保存済みの記事として扱う（重複させない）', async () => {
+    const a = toRaw(bigArticle(1, '2026110910'));
+    expect((await store({ db, get: noFetch }, [a], 'collector')).added).toBe(1);
+    // 同じ日の別の時間・次の日に、新しい時刻でもう一度届く
+    for (const p of ['2026-11-09T16:10:00+09:00', '2026-11-10T04:10:00+09:00'])
+      expect(await store({ db, get: noFetch }, [{ ...a, publishedAt: p }], 'collector')).toMatchObject({ added: 0, updated: 0 });
+    const all = await readAll();
+    expect(all.dup).toBe(0);
+    expect(all.items.get(a.id)!.publishedAt).toBe(a.publishedAt);
+    const days = (await db.collection('days').get()).docs.filter((d) => d.data().items?.[a.id]);
+    expect(days.map((d) => d.id)).toEqual(['20261109-1']);
+  });
+
+  it('会社の記事一覧にだけある古い記事は、一度だけ新しい記事として保存する', async () => {
+    const a = toRaw(bigArticle(2, '2026110910'));
+    const cid = String(parseInt(a.id.split('.')[1], 10));
+    await db.collection('companyArticles').doc(cid).set({ a: { [a.id]: { t: a.title, p: '2025-03-01T10:00:00+09:00' } } });
+    expect((await store({ db, get: noFetch }, [a], 'collector')).added).toBe(1);
+    expect((await store({ db, get: noFetch }, [{ ...a, publishedAt: '2026-11-10T04:10:00+09:00' }], 'collector')).added).toBe(0);
+    expect((await readAll()).dup).toBe(0);
+  });
+
   it('一覧から取り込んだ冒頭文なしの記事が多い時間（索引の項目数）も分ける', async () => {
     const hour = '2026110911';
     const arts = Array.from({ length: 1600 }, (_, i) => ({ ...bigArticle(i, hour, 0), keywords: [] }));

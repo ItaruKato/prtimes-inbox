@@ -85,6 +85,28 @@ export async function commitOps(db: Firestore, units: Op[][]): Promise<void> {
   if (ops > 0) await batch.commit();
 }
 
+/** 会社ごとの記事一覧（companyArticles）に前の配信時刻がある記事について、その時間のバケットを返す（loaded は除く） */
+async function earlierHours(db: Firestore, items: RawItem[], loaded: Set<string>): Promise<string[]> {
+  const byCompany = new Map<string, string[]>();
+  for (const r of items) {
+    const cid = companyIdOf(r.id);
+    byCompany.set(cid, [...(byCompany.get(cid) ?? []), r.id]);
+  }
+  const cids = [...byCompany.keys()];
+  const hours = new Set<string>();
+  for (let i = 0; i < cids.length; i += 300) {
+    const refs = cids.slice(i, i + 300).map((c) => db.collection('companyArticles').doc(c));
+    for (const s of await db.getAll(...refs)) {
+      const known = (s.data()?.a ?? {}) as Record<string, { p?: string }>;
+      for (const id of byCompany.get(s.id) ?? []) {
+        const p = known[id]?.p;
+        if (p && Number.isFinite(new Date(p).getTime())) hours.add(bucketKey(p));
+      }
+    }
+  }
+  return [...hours].filter((h) => !loaded.has(h));
+}
+
 /**
  * 記事を保存する（新着取得とさかのぼり取得で共通）。
  * 既に保存済みの記事は飛ばし、会社名は RSS・一覧 → キャッシュ → 記事ページ の順で埋める。
@@ -104,7 +126,11 @@ export async function store(deps: CollectDeps, input: RawItem[], label: string):
 
   // 既に保存済みの記事（会社名が埋まっているもの）は飛ばす。続きのドキュメント（_2, _3 …）も見る
   const hours = [...new Set(raws.map((r) => bucketKey(r.publishedAt)))];
-  const planner = new BucketPlanner(hours.length ? await loadBuckets(db, hours) : []);
+  const docs = hours.length ? await loadBuckets(db, hours) : [];
+  let planner = new BucketPlanner(docs);
+  // PR TIMES は配信時刻が後から変わることがある。前の時刻で保存した記事も、保存済みとして扱う
+  const earlier = await earlierHours(db, raws.filter((r) => !planner.get(r.id)), new Set(hours));
+  if (earlier.length) planner = new BucketPlanner([...(await loadBuckets(db, earlier)), ...docs]);
   const todo = raws.filter((r) => {
     const e = planner.get(r.id);
     return !e || !e.company;
@@ -160,7 +186,7 @@ export async function store(deps: CollectDeps, input: RawItem[], label: string):
       title: r.title,
       company,
       companyId: cid,
-      publishedAt: r.publishedAt,
+      publishedAt: prev?.publishedAt ?? r.publishedAt,
       lead: (r.lead || prev?.lead || '').slice(0, LEAD_MAX),
       keywords: (r.keywords?.length ? r.keywords : prev?.keywords ?? []).slice(0, KEYWORDS_MAX),
       ticker: r.ticker || prev?.ticker || '',
