@@ -1,9 +1,24 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
+import { execSync } from 'node:child_process';
+
+/** 画面に出すバージョン（コミットの短い番号）。GitHub Actions では GITHUB_SHA、手元では git から */
+function commitId(): string {
+  if (process.env.GITHUB_SHA) return process.env.GITHUB_SHA.slice(0, 7);
+  try {
+    return execSync('git rev-parse --short=7 HEAD', { encoding: 'utf8' }).trim();
+  } catch {
+    return 'unknown';
+  }
+}
 
 // PWA: iPhoneのホーム画面に追加してアプリとして使う（朝9時の通知にも必要）
-export default defineConfig({
+export default defineConfig(({ command }) => ({
+  define: {
+    __APP_VERSION__: JSON.stringify(command === 'serve' ? `${commitId()}（開発中）` : commitId()),
+    __BUILD_TIME__: JSON.stringify(new Date().toISOString()),
+  },
   plugins: [
     react(),
     VitePWA({
@@ -32,4 +47,4 @@ export default defineConfig({
       },
     }),
   ],
-});
+}));

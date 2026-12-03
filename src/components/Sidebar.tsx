@@ -7,12 +7,35 @@ import { AI_SCORING } from '../lib/flags';
 import { RulesPanel } from './RulesPanel';
 import { NotifyBox } from './NotifyBox';
 
+/** 公開（ビルド）した日時。日本時間で表示する */
+const BUILT_AT = new Date(__BUILD_TIME__).toLocaleString('ja-JP', {
+  timeZone: 'Asia/Tokyo',
+  year: 'numeric',
+  month: 'numeric',
+  day: 'numeric',
+  hour: '2-digit',
+  minute: '2-digit',
+});
+
 export function Sidebar({ t, dataLabel, onSignOut }: { t: Triage; dataLabel: string; onSignOut?: () => void }) {
   return (
     <aside className="side">
       <div className="brand">
-        <b>PR Times Watcher</b>
+        <button
+          className="brandlink"
+          type="button"
+          title="判定のはじめに戻る"
+          onClick={() => {
+            t.setSel(null);
+            t.setTag('all');
+            t.setPage('judge');
+          }}
+        >
+          PR Times Watcher
+        </button>
         <small>{dataLabel}</small>
+        <small className="buildinfo">バージョン {__APP_VERSION__}</small>
+        <small className="buildinfo">最終更新 {BUILT_AT}</small>
       </div>
       <nav className="navgroup" aria-label="振り分け">
         <div className="navlabel">振り分け</div>
