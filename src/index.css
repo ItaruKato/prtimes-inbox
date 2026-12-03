@@ -313,7 +313,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .samebox a{color:var(--ink);text-decoration:none}
 
 /* 読む（1件ずつ） */
-.readai{display:flex;flex-direction:column;gap:6px;font-size:13px;flex:none}
+.readai{display:flex;flex-direction:column;gap:6px;font-size:13px;flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
 .readsum{margin:0;font-size:14px;line-height:1.7;color:var(--ink);background:var(--accent-soft);border-radius:10px;padding:10px 12px}
 .readblock b{font-size:12px;color:var(--ink-2)}
 .readblock ul{margin:2px 0 0;padding-left:1.2em;display:grid;gap:2px;color:var(--ink)}
